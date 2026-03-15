@@ -85,7 +85,7 @@ def delete_student(student_id: int):
 
 
 # Filter students by course
-@app.get("/students/course_search")
+@app.get("/students/course_search/")
 def filter_students(course: str):
     # case insensitive search
     filtered_students = [
