@@ -82,3 +82,21 @@ def delete_student(student_id: int):
 
         "error": "student not found"
     }
+
+
+# Filter students by course
+@app.get("/students/course_search/")
+def filter_students(course: str):
+    # case insensitive search
+    filtered_students = [
+        student for student in students
+        if course.lower() in student["course"].lower()        
+    ]
+    if filtered_students:
+        return {
+            "student": filtered_students
+        }
+    return {
+        "message": f"no student found for '{course}'"
+    }
+    
